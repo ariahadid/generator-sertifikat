@@ -1,0 +1,58 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "piagam"
+dynamic = ["version"]
+description = "Pembuat sertifikat acara: CSV menjadi PDF, dengan verifikasi QR tanpa server"
+readme = "README.md"
+requires-python = ">=3.12"
+license = "MIT AND OFL-1.1"
+license-files = ["LICENSE", "src/piagam/font/OFL-*.txt"]
+authors = [{ name = "Aria Hadid" }]
+keywords = ["sertifikat", "certificate", "event", "pdf", "qr", "komunitas"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Environment :: Console",
+    "Natural Language :: Indonesian",
+    "Programming Language :: Python :: 3 :: Only",
+    "Typing :: Typed",
+]
+dependencies = ["reportlab>=4.2"]
+
+[project.scripts]
+piagam = "piagam.__main__:main"
+
+[project.urls]
+Homepage = "https://github.com/ariahadid/generator-sertifikat"
+Issues = "https://github.com/ariahadid/generator-sertifikat/issues"
+
+[dependency-groups]
+dev = ["mypy", "pypdf", "pytest", "ruff"]
+
+[tool.setuptools.dynamic]
+version = { attr = "piagam.__version__" }
+
+[tool.setuptools.package-data]
+piagam = ["py.typed", "font/*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
+
+[tool.ruff]
+line-length = 99
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "SIM", "RUF"]
+
+[tool.mypy]
+strict = true
+files = ["src", "tests"]
+mypy_path = "src"
+
+[[tool.mypy.overrides]]
+module = "reportlab.*"
+ignore_missing_imports = true
